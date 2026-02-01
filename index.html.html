@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OKX ROOT COMMAND WALL — JOKER</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%}
+body{
+ background:#01040c;
+ color:#e5e7eb;
+ font-family:'Orbitron',sans-serif;
+ overflow:hidden;
+}
+
+:root{
+ --green:#22c55e;
+ --red:#ef4444;
+ --amber:#fbbf24;
+ --cyan:#00f5a0;
+ --panel:#060b1f;
+ --border:#1f2937;
+}
+
+/* GRID */
+body::before{
+ content:"";
+ position:fixed;inset:0;
+ background:
+  linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+ background-size:28px 28px;
+ pointer-events:none;
+}
+
+/* HEADER */
+.header{
+ display:grid;
+ grid-template-columns:auto 1fr auto;
+ align-items:center;
+ padding:20px 40px;
+ border-bottom:3px solid var(--border);
+}
+.logo{font-size:96px;font-weight:900;letter-spacing:12px}
+.center{text-align:center;font-size:22px;letter-spacing:6px;opacity:.7}
+.root{font-size:28px}
+.root b{color:var(--cyan)}
+
+/* POWER */
+.power{
+ display:flex;
+ gap:14px;
+ padding:16px 40px;
+ border-bottom:3px solid var(--border);
+}
+.power button{
+ font-family:'Orbitron',sans-serif;
+ font-size:22px;
+ padding:14px 28px;
+ background:#050914;
+ color:#e5e7eb;
+ border:2px solid var(--border);
+ cursor:pointer;
+ transition:.15s;
+}
+.power button:hover{
+ transform:scale(1.12);
+ box-shadow:0 0 40px rgba(0,245,160,.7);
+}
+.power .danger{
+ border-color:#7f1d1d;
+}
+.power .danger:hover{
+ box-shadow:0 0 50px rgba(239,68,68,.9);
+}
+
+/* MAIN */
+.main{
+ display:grid;
+ grid-template-columns:3fr 6fr 3fr;
+ height:calc(100% - 260px);
+ gap:8px;
+ padding:8px;
+}
+.panel{
+ background:var(--panel);
+ border:2px solid var(--border);
+ padding:10px;
+}
+
+/* ===== ROOT COMMAND CHAT ===== */
+.command-box{
+ height:100%;
+ display:flex;
+ flex-direction:column;
+ border:2px solid #7f1d1d;
+ background:linear-gradient(180deg,#050914,#020617);
+ box-shadow:0 0 40px rgba(239,68,68,.25) inset;
+}
+.command-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:10px 14px;
+ border-bottom:2px solid #7f1d1d;
+ font-size:18px;
+ color:#fca5a5;
+}
+.command-log{
+ flex:1;
+ padding:12px;
+ overflow-y:auto;
+ font-family:'Share Tech Mono',monospace;
+ font-size:15px;
+}
+.command-log .sys{color:#22c55e}
+.command-log .user{color:#e5e7eb}
+.command-log .crit{color:#ef4444}
+.command-input{
+ display:flex;
+ border-top:2px solid #7f1d1d;
+}
+.command-input input{
+ flex:1;
+ background:#020617;
+ border:none;
+ color:#e5e7eb;
+ padding:14px;
+ font-family:'Share Tech Mono',monospace;
+ outline:none;
+}
+.command-input button{
+ width:70px;
+ background:#7f1d1d;
+ border:none;
+ color:#fff;
+ font-size:22px;
+ cursor:pointer;
+}
+.command-input button:hover{
+ background:#ef4444;
+ box-shadow:0 0 25px rgba(239,68,68,.9);
+}
+
+/* RADAR */
+#scannerWrap{position:relative;width:100%;height:100%}
+#scanner,#map{width:100%;height:100%}
+.overlay{
+ position:absolute;top:10px;left:12px;
+ font-family:'Share Tech Mono';
+ color:var(--cyan)
+}
+.alerts{
+ position:absolute;
+ bottom:10px;
+ left:10px;
+ right:10px;
+ font-family:'Share Tech Mono';
+ font-size:14px;
+ line-height:1.4;
+}
+.alert.low{color:var(--green)}
+.alert.med{color:var(--amber)}
+.alert.high{color:#fb7185}
+.alert.crit{color:var(--red)}
+
+/* COINS */
+.coins{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.coin{
+ border:2px solid var(--border);
+ padding:10px;
+ font-family:'Share Tech Mono';
+}
+.up{background:rgba(34,197,94,.25)}
+.down{background:rgba(239,68,68,.25)}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+ <div class="logo">OKX</div>
+ <div class="center">GLOBAL ROOT SECURITY & MARKET COMMAND</div>
+ <div class="root">ROOT USER : <b>JOKER</b></div>
+</div>
+
+<div class="power">
+ <button>OVERRIDE AI</button>
+ <button>FREEZE MARKET</button>
+ <button>FORCE AUDIT</button>
+ <button class="danger">LOCKDOWN</button>
+ <button class="danger">HALT EXCHANGE</button>
+</div>
+
+<div class="main">
+
+<!-- LEFT -->
+<div class="panel">
+ <div class="command-box">
+  <div class="command-header">
+   <span>📨 ROOT COMMAND CHANNEL</span>
+   <span>🚨</span>
+  </div>
+  <div class="command-log" id="cmdLog">
+   <div class="sys">[SYSTEM] Emergency command channel online.</div>
+   <div class="sys">[SYSTEM] Awaiting ROOT instructions…</div>
+  </div>
+  <div class="command-input">
+   <input id="cmdInput" placeholder="ENTER EMERGENCY COMMAND …">
+   <button onclick="sendCmd()">➤</button>
+  </div>
+ </div>
+</div>
+
+<!-- CENTER -->
+<div class="panel">
+ <div id="scannerWrap">
+  <canvas id="scanner"></canvas>
+  <canvas id="map" style="position:absolute;inset:0;opacity:.35"></canvas>
+  <div class="overlay">RADAR + GLOBAL ATTACK MAP</div>
+  <div class="alerts" id="alerts"></div>
+ </div>
+</div>
+
+<!-- RIGHT -->
+<div class="panel">
+ <div class="coins" id="coins"></div>
+</div>
+
+</div>
+
+<script>
+/* AUDIO */
+const ctxAudio=new (window.AudioContext||window.webkitAudioContext)();
+function beep(f,d){
+ const o=ctxAudio.createOscillator();
+ const g=ctxAudio.createGain();
+ o.connect(g);g.connect(ctxAudio.destination);
+ o.frequency.value=f;
+ o.start();
+ g.gain.setValueAtTime(.15,ctxAudio.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,ctxAudio.currentTime+d);
+ o.stop(ctxAudio.currentTime+d);
+}
+
+/* ROOT CHAT */
+const cmdLog=document.getElementById("cmdLog");
+const cmdInput=document.getElementById("cmdInput");
+function logCmd(t,c="sys"){
+ const d=document.createElement("div");
+ d.className=c;
+ d.textContent=t;
+ cmdLog.appendChild(d);
+ cmdLog.scrollTop=cmdLog.scrollHeight;
+}
+function sendCmd(){
+ const v=cmdInput.value.trim();
+ if(!v) return;
+ logCmd("[ROOT] "+v,"user");
+ cmdInput.value="";
+ setTimeout(()=>{
+  if(v.toUpperCase().includes("LOCKDOWN")){
+   logCmd("[SYSTEM] ⚠ GLOBAL LOCKDOWN INITIATED","crit");
+   beep(90,1.5);
+  }else if(v.toUpperCase().includes("HALT")){
+   logCmd("[SYSTEM] ⛔ EXCHANGE HALTED","crit");
+   beep(70,2);
+  }else{
+   logCmd("[SYSTEM] Command acknowledged.","sys");
+  }
+ },400);
+}
+cmdInput.addEventListener("keydown",e=>{if(e.key==="Enter")sendCmd();});
+
+/* COINS */
+const coinList=["BTC","ETH","SOL","BNB","XRP","ADA","DOGE","AVAX","DOT","LINK","MATIC","ATOM","NEAR","APT","SUI","FIL"];
+coinList.forEach(c=>{
+ const d=document.createElement("div");
+ d.className="coin";
+ d.innerHTML=`${c}/USDT<br><span>${(Math.random()*40000+100).toFixed(2)}</span>`;
+ coins.appendChild(d);
+});
+setInterval(()=>{
+ document.querySelectorAll(".coin").forEach(el=>{
+  const s=el.querySelector("span");
+  let p=parseFloat(s.textContent);
+  let d=(Math.random()-.5)*p*0.006;
+  s.textContent=(p+d).toFixed(2);
+  el.className="coin "+(d>=0?"up":"down");
+ });
+},600);
+
+/* ===== RADAR + IP + COUNTRY ===== */
+const scan=scanner.getContext("2d");
+const mapCtx=map.getContext("2d");
+const alerts=document.getElementById("alerts");
+
+const countries=["US","CN","RU","VN","KR","DE","FR","BR","SG","JP"];
+function fakeIP(){
+ return `${Math.random()*255|0}.${Math.random()*255|0}.${Math.random()*255|0}.${Math.random()*255|0}`;
+}
+
+function resize(){
+ scanner.width=map.width=scanner.offsetWidth;
+ scanner.height=map.height=scanner.offsetHeight;
+}
+resize();onresize=resize;
+
+let angle=0;
+let threats=[];
+
+setInterval(()=>{
+ const lvl=Math.random();
+ threats.push({
+  a:Math.random()*Math.PI*2,
+  r:Math.random()*.45+.1,
+  lvl:lvl,
+  ip:fakeIP(),
+  ct:countries[Math.random()*countries.length|0],
+  time:new Date().toLocaleTimeString()
+ });
+ if(lvl>.85) beep(120,1);
+ else if(lvl>.6) beep(300,.2);
+ else beep(600,.08);
+ if(threats.length>25) threats.shift();
+},900);
+
+function draw(){
+ scan.clearRect(0,0,scanner.width,scanner.height);
+ mapCtx.clearRect(0,0,map.width,map.height);
+
+ const cx=scanner.width/2,cy=scanner.height/2,max=Math.min(cx,cy)*.85;
+ scan.strokeStyle="rgba(0,245,160,.2)";
+ for(let i=1;i<=6;i++){
+  scan.beginPath();
+  scan.arc(cx,cy,max*i/6,0,Math.PI*2);
+  scan.stroke();
+ }
+
+ scan.beginPath();
+ scan.moveTo(cx,cy);
+ scan.lineTo(cx+Math.cos(angle)*max,cy+Math.sin(angle)*max);
+ scan.stroke();
+ angle+=.02;
+
+ threats.forEach(t=>{
+  scan.fillStyle=t.lvl>.85?"#ef4444":t.lvl>.6?"#fbbf24":"#22c55e";
+  scan.beginPath();
+  scan.arc(
+   cx+Math.cos(t.a+angle)*max*t.r,
+   cy+Math.sin(t.a+angle)*max*t.r,
+   8+12*t.lvl,0,Math.PI*2
+  );
+  scan.fill();
+
+  mapCtx.fillStyle=scan.fillStyle;
+  mapCtx.fillRect(Math.random()*map.width,Math.random()*map.height,5,5);
+ });
+
+ requestAnimationFrame(draw);
+}
+draw();
+
+/* ALERT FEED */
+setInterval(()=>{
+ if(!threats.length) return;
+ const t=threats[threats.length-1];
+ const d=document.createElement("div");
+ d.className="alert "+(t.lvl>.85?"crit":t.lvl>.6?"high":"med");
+ d.textContent=`${t.time}  ${t.ct}  ${t.ip}`;
+ alerts.prepend(d);
+ if(alerts.children.length>6) alerts.lastChild.remove();
+},1200);
+</script>
+
+</body>
+</html>
